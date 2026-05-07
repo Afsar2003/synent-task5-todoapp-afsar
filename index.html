@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Woosh - To Do Web App</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- animation codes -->
+    <div class="bg-grid"></div>
+    <div class="scanlines"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- corner deco codes -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="terminal-wrapper">
+      <!-- header -->
+      <header>
+        <div class="status-bar">
+          <span class="status-dot"></span>
+          <span class="status-text">SYSTEM ONLINE</span>
+          <span class="status-spacer"></span>
+          <span id="clock"></span>
+        </div>
+        <div class="title-block">
+          <h1>WOO<span>SH</span></h1>
+          <div class="title-sub">
+            <span class="bracket"></span>
+            Tasks flying off your list.
+            <span class="bracket"></span>
+          </div>
+        </div>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-icon">◈</span>
+          <span class="divider-line"></span>
+        </div>
+      </header>
+
+      <!-- input -->
+      <div class="input-section">
+        <div class="input-label">
+          <span class="prompt">&gt;_</span> ENTER YOUR TASKS
+        </div>
+        <div class="input-row" id="input-row">
+          <span class="input-prefix">-></span>
+          <input
+            type="text"
+            id="task-input"
+            placeholder="describe your task..."
+            maxlength="200"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="add-btn">
+            <span class="btn-text">INJECT</span>
+            <span class="btn-icon">⊕</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- status bar -->
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">ACTIVE</span>
+          <span class="hud-value" id="pending-count">00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">COMPLETED</span>
+          <span class="hud-value green" id="done-count">00</span>
+        </div>
+        <div class="hud-progress">
+          <div class="progress-label">EFFICIENCY</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-pct" id="progress-pct">0%</div>
+        </div>
+        <button class="purge-btn" id="clear-done-btn">⌫ PURGE DONE</button>
+      </div>
+
+      <!-- task list -->
+      <div class="task-section">
+        <ul id="task-list"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">◎</div>
+          <div class="empty-title">NO ACTIVE DIRECTIVES</div>
+          <div class="empty-sub">awaiting input...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
